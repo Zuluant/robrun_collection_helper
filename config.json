@@ -1,0 +1,10 @@
+{
+  "watch_clipboard": true,
+  "always_on_top": false,
+  "match_threshold": 0.8,
+  "mark_alpha": 0.45,
+  "show_labels": true,
+  "calibration": {
+    "1920x1080": 0.49839
+  }
+}

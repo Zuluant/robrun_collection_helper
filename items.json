@@ -1,0 +1,798 @@
+{
+ "_comment": "Наборы Стола коллекций. id = имя файла иконки. icon_url нужен только для первой загрузки иконок, потом строку можно удалить. Поставь \"enabled\": false у уровня, который ещё не открыт.",
+ "icon_url": "https://robrun.info/shared/items/{id}.webp",
+ "tiers": [
+  {
+   "name": "Базовый",
+   "reward": "$50 000",
+   "enabled": true,
+   "sets": [
+    [
+     {
+      "id": "alcohol_1",
+      "en": "Black Pirate Bottle",
+      "ru": "Бутылка Black Pirate",
+      "count": 1
+     },
+     {
+      "id": "alcohol_8",
+      "en": "Severka Bottle",
+      "ru": "Бутылка Severka",
+      "count": 1
+     },
+     {
+      "id": "alcohol_4",
+      "en": "Happy Forester Bottle",
+      "ru": "Бутылка Happy Forester",
+      "count": 1
+     },
+     {
+      "id": "alcohol_box_1",
+      "en": "Alcohol",
+      "ru": "Алкоголь",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "id": "car_parts_6",
+      "en": "Spark Plugs",
+      "ru": "Автомобильные свечи",
+      "count": 1
+     },
+     {
+      "id": "car_parts_2",
+      "en": "Car Headlight",
+      "ru": "Автомобильная фара",
+      "count": 1
+     },
+     {
+      "id": "car_parts_4",
+      "en": "DW-04",
+      "ru": "DW-04",
+      "count": 1
+     },
+     {
+      "id": "car_spare_parts_1",
+      "en": "Car Parts",
+      "ru": "Автомобильные запчасти",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "id": "equipment_4",
+      "en": "Field Ration",
+      "ru": "Индивидуальный сухой паек",
+      "count": 1
+     },
+     {
+      "id": "equipment_1",
+      "en": "Laser Rangefinder",
+      "ru": "Лазерный дальномер",
+      "count": 1
+     },
+     {
+      "id": "equipment_2",
+      "en": "Binoculars",
+      "ru": "Бинокль",
+      "count": 1
+     },
+     {
+      "id": "equip_carbine_1",
+      "en": "Carabiner Set",
+      "ru": "Набор карабинов",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "id": "weapon_cleaning_1",
+      "en": "Gun Cleaning Kit",
+      "ru": "Набор для чистки оружия",
+      "count": 1
+     },
+     {
+      "id": "gun_grease_1",
+      "en": "Gun Grease",
+      "ru": "Оружейная смазка",
+      "count": 1
+     },
+     {
+      "id": "gunpowder_1",
+      "en": "Basic Gunpowder Kit",
+      "ru": "Базовый пороховой набор",
+      "count": 1
+     },
+     {
+      "id": "weaponparts_box_1",
+      "en": "Weapon Parts",
+      "ru": "Детали для оружия",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "id": "earrings_3",
+      "en": "SUGI Earrings",
+      "ru": "Серьги SUGI",
+      "count": 1
+     },
+     {
+      "id": "watch_1",
+      "en": "PEGIUET Watch",
+      "ru": "Часы PEGIUET",
+      "count": 1
+     },
+     {
+      "id": "necklace_5",
+      "en": "CHIPARDI Necklace",
+      "ru": "Ожерелье CHIPARDI",
+      "count": 1
+     },
+     {
+      "id": "jewelry_pouch_1",
+      "en": "Costume Jewelry",
+      "ru": "Бижутерия",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "id": "vial_1",
+      "en": "Vial With Supplements",
+      "ru": "Флакон с витаминами",
+      "count": 1
+     },
+     {
+      "id": "vial_3",
+      "en": "Vial With Vaccine",
+      "ru": "Флакон с вакциной",
+      "count": 1
+     },
+     {
+      "id": "pharma_tools_6",
+      "en": "Ophthalmoscope",
+      "ru": "Офтальмоскоп",
+      "count": 1
+     },
+     {
+      "id": "pharma_pack_1",
+      "en": "Medications",
+      "ru": "Медикаменты",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "id": "laptop_1",
+      "en": "AIR-P Laptop",
+      "ru": "Ноутбук AIR-P",
+      "count": 1
+     },
+     {
+      "id": "phone_1",
+      "en": "G-FLOW Smartphone",
+      "ru": "Смартфон G-FLOW",
+      "count": 1
+     },
+     {
+      "id": "headphones_1",
+      "en": "AIRHEADS Headphones",
+      "ru": "Наушники AIRHEADS",
+      "count": 1
+     },
+     {
+      "id": "electronics_box_1",
+      "en": "Electronics",
+      "ru": "Электроника",
+      "count": 10
+     }
+    ]
+   ]
+  },
+  {
+   "name": "Дополнительный",
+   "reward": "$50 000",
+   "enabled": true,
+   "sets": [
+    [
+     {
+      "id": "alcohol_7",
+      "en": "Fine Wine Bottle",
+      "ru": "Бутылка Fine Wine",
+      "count": 1
+     },
+     {
+      "id": "alcohol_3",
+      "en": "Diamond Breeze Bottle",
+      "ru": "Бутылка Diamond Breeze",
+      "count": 1
+     },
+     {
+      "id": "alcohol_9",
+      "en": "Omega Bottle",
+      "ru": "Бутылка Omega",
+      "count": 1
+     },
+     {
+      "id": "alcohol_box_1",
+      "en": "Alcohol",
+      "ru": "Алкоголь",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "id": "car_device_2",
+      "en": "Cheap Car Stereo",
+      "ru": "Бюджетная магнитола",
+      "count": 1
+     },
+     {
+      "id": "car_device_1",
+      "en": "Affordable Dashcam",
+      "ru": "Бюджетный видеорегистратор",
+      "count": 1
+     },
+     {
+      "id": "car_trinket_1",
+      "en": "Hanging Dice",
+      "ru": "Подвесные кубики",
+      "count": 1
+     },
+     {
+      "id": "car_spare_parts_1",
+      "en": "Car Parts",
+      "ru": "Автомобильные запчасти",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "id": "burner_1",
+      "en": "Camping Stove",
+      "ru": "Походная горелка",
+      "count": 1
+     },
+     {
+      "id": "lighter_1",
+      "en": "Snap-Snap Lighter",
+      "ru": "Зажигалка Snap-Snap",
+      "count": 1
+     },
+     {
+      "id": "equip_carbine_2",
+      "en": "Steel Carabiner",
+      "ru": "Стальной карабин",
+      "count": 1
+     },
+     {
+      "id": "equip_carbine_1",
+      "en": "Carabiner Set",
+      "ru": "Набор карабинов",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "id": "weapon_trinket_1",
+      "en": "Gyroscope",
+      "ru": "Гироскоп",
+      "count": 1
+     },
+     {
+      "id": "weapon_trinket_4",
+      "en": "Modern Compass",
+      "ru": "Современный компас",
+      "count": 1
+     },
+     {
+      "id": "blade_1",
+      "en": "Imperial Collectible Knife",
+      "ru": "Коллекционный нож Imperial",
+      "count": 1
+     },
+     {
+      "id": "weaponparts_box_1",
+      "en": "Weapon Parts",
+      "ru": "Детали для оружия",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "id": "earrings_4",
+      "en": "MAFFI Earrings",
+      "ru": "Серьги MAFFI",
+      "count": 1
+     },
+     {
+      "id": "ring_1",
+      "en": "ALON GIA Ring",
+      "ru": "Кольцо ALON GIA",
+      "count": 1
+     },
+     {
+      "id": "necklace_1",
+      "en": "ALON GIA Necklace",
+      "ru": "Ожерелье ALON GIA",
+      "count": 1
+     },
+     {
+      "id": "jewelry_pouch_1",
+      "en": "Costume Jewelry",
+      "ru": "Бижутерия",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "id": "pharma_tools_1",
+      "en": "Thermometer",
+      "ru": "Градусник",
+      "count": 1
+     },
+     {
+      "id": "vial_7",
+      "en": "Vial With Illegal Drug",
+      "ru": "Флакон с запрещенным лекарством",
+      "count": 1
+     },
+     {
+      "id": "condoms_1",
+      "en": "Burex Condoms",
+      "ru": "Презервативы Burex",
+      "count": 1
+     },
+     {
+      "id": "pharma_pack_1",
+      "en": "Medications",
+      "ru": "Медикаменты",
+      "count": 10
+     }
+    ],
+    [
+     {
+      "id": "console_1",
+      "en": "Key-Ten-Do Console",
+      "ru": "Консоль Key-Ten-Do",
+      "count": 1
+     },
+     {
+      "id": "headphones_2",
+      "en": "MS MIC Headphones",
+      "ru": "Наушники MS MIC",
+      "count": 1
+     },
+     {
+      "id": "phone_2",
+      "en": "D-MAX Smartphone",
+      "ru": "Смартфон D-MAX",
+      "count": 1
+     },
+     {
+      "id": "electronics_box_1",
+      "en": "Electronics",
+      "ru": "Электроника",
+      "count": 10
+     }
+    ]
+   ]
+  },
+  {
+   "name": "Особый",
+   "reward": "$150 000",
+   "enabled": true,
+   "sets": [
+    [
+     {
+      "id": "toy_3",
+      "en": "CollectiToy #3 Figure",
+      "ru": "Игрушка CollectiToy #3",
+      "count": 1
+     },
+     {
+      "id": "cigar_2",
+      "en": "Old Huba Cigars",
+      "ru": "Сигары Old Huba",
+      "count": 1
+     },
+     {
+      "id": "poker_cards_2",
+      "en": "Mystic Card Chronicles Deck",
+      "ru": "Колода карт Mystic Card Chronicles",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "id": "alcohol_6",
+      "en": "Eclipse Bottle",
+      "ru": "Бутылка Eclipse",
+      "count": 1
+     },
+     {
+      "id": "watch_6",
+      "en": "PENARAI Watch",
+      "ru": "Часы PENARAI",
+      "count": 1
+     },
+     {
+      "id": "necklace_4",
+      "en": "REFIER Necklace",
+      "ru": "Ожерелье REFIER",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "id": "blade_4",
+      "en": "Cyber Collectible Knife",
+      "ru": "Коллекционный нож Cyber",
+      "count": 1
+     },
+     {
+      "id": "gunpowder_2",
+      "en": "Standard Gunpowder Kit",
+      "ru": "Стандартный пороховой набор",
+      "count": 1
+     },
+     {
+      "id": "equip_carbine_3",
+      "en": "Reinforced Carabiner",
+      "ru": "Усиленный карабин",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "id": "car_parts_5",
+      "en": "Steering Wheel",
+      "ru": "Руль",
+      "count": 1
+     },
+     {
+      "id": "car_device_3",
+      "en": "Dashcam",
+      "ru": "Видеорегистратор",
+      "count": 1
+     },
+     {
+      "id": "laptop_3",
+      "en": "HUBRID Laptop",
+      "ru": "Ноутбук HUBRID",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "id": "antique_1",
+      "en": "Deity Statue",
+      "ru": "Статуя божества",
+      "count": 1
+     },
+     {
+      "id": "vial_2",
+      "en": "Vial With Liquid",
+      "ru": "Флакон с жидкостью",
+      "count": 1
+     },
+     {
+      "id": "pharma_tools_3",
+      "en": "Glucometer",
+      "ru": "Глюкометр",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "id": "console_3",
+      "en": "ZTX Console",
+      "ru": "Консоль ZTX",
+      "count": 1
+     },
+     {
+      "id": "headphones_3",
+      "en": "DS MAX Headphones",
+      "ru": "Наушники DS MAX",
+      "count": 1
+     },
+     {
+      "id": "ring_5",
+      "en": "MAFFI Ring",
+      "ru": "Кольцо MAFFI",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "id": "comics_3",
+      "en": "DIGITAL SOUL Comic Book",
+      "ru": "Комикс DIGITAL SOUL",
+      "count": 1
+     },
+     {
+      "id": "perfume_4",
+      "en": "LACROCAS Perfume",
+      "ru": "Парфюм LACROCAS",
+      "count": 1
+     },
+     {
+      "id": "condoms_3",
+      "en": "Zipit Condoms",
+      "ru": "Презервативы Zipit",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "id": "antique_1",
+      "en": "Deity Statue",
+      "ru": "Статуя божества",
+      "count": 1
+     },
+     {
+      "id": "car_trinket_3",
+      "en": "Car Perfume",
+      "ru": "Автомобильный парфюм",
+      "count": 1
+     },
+     {
+      "id": "car_trinket_4",
+      "en": "Racer Keychain",
+      "ru": "Брелок гонщика",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "id": "alcohol_10",
+      "en": "Old Pocket Bottle",
+      "ru": "Бутылка Old Pocket",
+      "count": 4
+     },
+     {
+      "id": "equipment_10",
+      "en": "Premium Multitool",
+      "ru": "Премиальный мультитул",
+      "count": 1
+     },
+     {
+      "id": "lighter_3",
+      "en": "RedOlive Lighter",
+      "ru": "Зажигалка RedOlive",
+      "count": 2
+     }
+    ],
+    [
+     {
+      "id": "weapon_cleaning_2",
+      "en": "Professional Gun Cleaning Kit",
+      "ru": "Профессиональный набор для чистки оружия",
+      "count": 1
+     },
+     {
+      "id": "gun_grease_2",
+      "en": "Professional Gun Grease",
+      "ru": "Профессиональная оружейная смазка",
+      "count": 1
+     },
+     {
+      "id": "weapon_trinket_2",
+      "en": "Ballistic Chronograph",
+      "ru": "Баллистический хронограф",
+      "count": 1
+     }
+    ]
+   ]
+  },
+  {
+   "name": "Уникальный",
+   "reward": "$500 000",
+   "enabled": true,
+   "sets": [
+    [
+     {
+      "id": "blade_5",
+      "en": "Nightfall Collectible Knife",
+      "ru": "Коллекционный нож Nightfall",
+      "count": 1
+     },
+     {
+      "id": "lighter_5",
+      "en": "SkyDragon Lighter",
+      "ru": "Зажигалка SkyDragon",
+      "count": 1
+     },
+     {
+      "id": "perfume_5",
+      "en": "DUCHEE Perfume",
+      "ru": "Парфюм DUCHEE",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "id": "laptop_4",
+      "en": "PD STATION Laptop",
+      "ru": "Ноутбук PD STATION",
+      "count": 1
+     },
+     {
+      "id": "car_trinket_5",
+      "en": "Pit Bull Bobblehead",
+      "ru": "Бобблхед \"Питбуль\"",
+      "count": 1
+     },
+     {
+      "id": "ring_6",
+      "en": "PRIDE Ring",
+      "ru": "Кольцо PRIDE",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "id": "burner_3",
+      "en": "High-precision Stove",
+      "ru": "Высокоточная горелка",
+      "count": 1
+     },
+     {
+      "id": "poker_cards_5",
+      "en": "Joker's Choice Deck",
+      "ru": "Колода карт Joker's Choice",
+      "count": 1
+     },
+     {
+      "id": "gunpowder_3",
+      "en": "Refined Gunpowder Kit",
+      "ru": "Очищенный пороховой набор",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "id": "car_parts_8",
+      "en": "Premium Car Compressor",
+      "ru": "Премиальный автомобильный компрессор",
+      "count": 1
+     },
+     {
+      "id": "phone_5",
+      "en": "Tuver Phone",
+      "ru": "Телефон Tuver",
+      "count": 1
+     },
+     {
+      "id": "equipment_7",
+      "en": "Modern Tactical Binoculars",
+      "ru": "Современный тактический бинокль",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "id": "alcohol_12",
+      "en": "Krystal Authority Bottle",
+      "ru": "Бутылка Krystal Authority",
+      "count": 1
+     },
+     {
+      "id": "watch_5",
+      "en": "POLEX Watch",
+      "ru": "Часы POLEX",
+      "count": 1
+     },
+     {
+      "id": "condoms_5",
+      "en": "Playgirl Condoms",
+      "ru": "Презервативы Playgirl",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "id": "headphones_5",
+      "en": "Beat Head Headphones",
+      "ru": "Наушники Beat Head",
+      "count": 1
+     },
+     {
+      "id": "equip_carbine_4",
+      "en": "Tactical Carabiner",
+      "ru": "Тактический карабин",
+      "count": 1
+     },
+     {
+      "id": "weapon_trinket_3",
+      "en": "Drone Controller",
+      "ru": "Пульт управления дроном",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "id": "comics_5",
+      "en": "MASK Comic Book",
+      "ru": "Комикс MASK",
+      "count": 1
+     },
+     {
+      "id": "necklace_6",
+      "en": "PENARAI Necklace",
+      "ru": "Ожерелье PENARAI",
+      "count": 1
+     },
+     {
+      "id": "car_parts_1",
+      "en": "Royal Motors Emblem",
+      "ru": "Значок Royal Motors",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "id": "journal_5",
+      "en": "OPALINE Magazine",
+      "ru": "Журнал OPALINE",
+      "count": 1
+     },
+     {
+      "id": "earrings_2",
+      "en": "AMINA Earrings",
+      "ru": "Серьги AMINA",
+      "count": 1
+     },
+     {
+      "id": "vial_5",
+      "en": "Cosmetic Ampule",
+      "ru": "Косметическая ампула",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "id": "pharma_tools_5",
+      "en": "Dental Loupes",
+      "ru": "Бинокуляры",
+      "count": 1
+     },
+     {
+      "id": "gun_grease_3",
+      "en": "Synthetic Gun Grease",
+      "ru": "Синтетическая оружейная смазка",
+      "count": 1
+     },
+     {
+      "id": "equipment_11",
+      "en": "Collectible Multitool",
+      "ru": "Коллекционный мультитул",
+      "count": 1
+     }
+    ],
+    [
+     {
+      "id": "toy_5",
+      "en": "CollectiToy x TA",
+      "ru": "CollectiToy x TA",
+      "count": 1
+     },
+     {
+      "id": "car_device_5",
+      "en": "Premium Dashcam",
+      "ru": "Премиальный видеорегистратор",
+      "count": 1
+     },
+     {
+      "id": "baseball_card_1",
+      "en": "Eason McKinley Card",
+      "ru": "Карточка с Эйсоном Маккинли",
+      "count": 1
+     }
+    ]
+   ]
+  }
+ ]
+}
