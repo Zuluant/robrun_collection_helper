@@ -75,11 +75,14 @@ class Catalog:
         self.icon_url = data.get("icon_url", "")
         self.items = {}       # id -> {"en","ru","sets":[...]}
         self.disabled = set()
+        self.min_score = {}   # свой порог для отдельных предметов (поле "min_score" в items.json)
         for tier in data.get("tiers", []):
             on = tier.get("enabled", True)
             for i, s in enumerate(tier.get("sets", []), 1):
                 for it in s:
                     iid = it["id"]
+                    if "min_score" in it:
+                        self.min_score[iid] = float(it["min_score"])
                     if not on:
                         self.disabled.add(iid)
                         continue
@@ -139,14 +142,12 @@ class Icon:
 
 
 # ================================================================ matching
-CORNER_PENALTY = 0.06   # совпадение без угла с цифрами засчитывается чуть строже
-
-
 def corner_cut(mask, h, w):
-    """Маска без правого нижнего угла, где игра пишет количество («2», «0/10»)."""
+    """Маска без нижних углов: там игра рисует количество («2», «0/10») и значок лупы."""
     m = mask if mask is not None else np.full((h, w), 255, np.uint8)
     cut = m.copy()
-    cut[int(h * 0.68):, int(w * 0.40):] = 0
+    cut[int(h * 0.68):, int(w * 0.40):] = 0     # справа внизу — количество
+    cut[int(h * 0.68):, :int(w * 0.30)] = 0     # слева внизу — значок лупы
     if cut.mean() < 0.35 * m.mean():
         return None
     return cut
@@ -232,7 +233,7 @@ def nms(found):
     return kept
 
 
-def find_all(img, tpls, thr, coarse_drop=0.3, pool=None, jitter=(0.94, 1.0, 1.06)):
+def find_all(img, tpls, thr, coarse_drop=0.3, pool=None, jitter=(0.94, 1.0, 1.06), item_thr=None):
     """Грубый поиск на уменьшенной картинке + точная проверка кандидатов
     (с небольшим подбором масштаба). -> [(x,y,w,h,iid,score)]"""
     if not tpls:
@@ -240,6 +241,15 @@ def find_all(img, tpls, thr, coarse_drop=0.3, pool=None, jitter=(0.94, 1.0, 1.06
     sizes = sorted(max(t.bgr.shape[:2]) for t in tpls)
     c = min(1.0, COARSE_PX / max(1, sizes[len(sizes) // 2]))
     small = cv2.resize(img, None, fx=c, fy=c, interpolation=cv2.INTER_AREA) if c < 0.999 else img
+    # лёгкое размытие сглаживает разницу в отрисовке тонких деталей (цепочки, кольца)
+    sigma = max(1.0, sizes[len(sizes) // 2] / 35.0)
+    img_b = cv2.GaussianBlur(img, (0, 0), sigma)
+
+    def area(t):
+        return float((t.mask > 0).sum()) if t.mask is not None else float(t.bgr.shape[0] * t.bgr.shape[1])
+
+    areas = sorted(area(t) for t in tpls)
+    med_area = max(1.0, areas[len(areas) // 2])
 
     def one(t):
         out = []
@@ -248,27 +258,35 @@ def find_all(img, tpls, thr, coarse_drop=0.3, pool=None, jitter=(0.94, 1.0, 1.06
         if not cand:
             return out
         vs = [resize_tpl(t, j) for j in jitter]
+        vs = [(b, cv2.GaussianBlur(b, (0, 0), sigma), m, m2) for b, m, m2 in vs]
         H, W = t.bgr.shape[:2]
         pad = int(2 / c) + int(max(H, W) * 0.08) + 4
         for cx, cy in cand:
             x0 = max(0, int(cx / c) - pad)
             y0 = max(0, int(cy / c) - pad)
-            roi = img[y0:y0 + H + 2 * pad, x0:x0 + W + 2 * pad]
-            best = None
-            for vb, vm, vm2 in vs:
-                for m, pen in ((vm, 0.0), (vm2, CORNER_PENALTY)):
-                    if pen and m is None:
-                        continue
+            sl = (slice(y0, y0 + H + 2 * pad), slice(x0, x0 + W + 2 * pad))
+            roi, roi_b = img[sl], img_b[sl]
+            sharp = blur = None
+            for vb, vbb, vm, vm2 in vs:
+                for m in (vm, vm2) if vm2 is not None else (vm,):
                     r = match(roi, vb, m)
-                    if r is None:
-                        continue
-                    _, mx, _, ml = cv2.minMaxLoc(r)
-                    mx -= pen
-                    if best is None or mx > best[0]:
-                        best = (mx, ml, vb.shape[1], vb.shape[0])
-            if best and best[0] >= thr:
-                mx, ml, w, h = best
-                out.append((x0 + ml[0], y0 + ml[1], w, h, t.iid, float(mx)))
+                    if r is not None:
+                        sharp = max(sharp or 0.0, float(r.max()))
+                    r = match(roi_b, vbb, m)
+                    if r is not None:
+                        _, mx, _, ml = cv2.minMaxLoc(r)
+                        if blur is None or mx > blur[0]:
+                            blur = (mx, ml, vb.shape[1], vb.shape[0])
+            if sharp is None or blur is None:
+                continue
+            # итог = среднее резкого и размытого совпадения: размытие спасает тонкие детали,
+            # резкое отсекает просто похожие по форме предметы
+            score = (sharp + blur[0]) / 2
+            # у маленьких/тонких иконок (тюбики, зажигалки) мало деталей — для них порог строже
+            need = max(thr, (item_thr or {}).get(t.iid, 0.0)) + (0.04 if area(t) < 0.4 * med_area else 0.0)
+            if score >= need:
+                _, ml, w, h = blur
+                out.append((x0 + ml[0], y0 + ml[1], w, h, t.iid, float(score)))
         return out
 
     found = []
@@ -287,7 +305,7 @@ def calibrate(img, icons, pool, progress=None):
     c0 = min(1.0, 640.0 / img.shape[1])          # грубый проход всегда на картинке ~640 px шириной
     small = cv2.resize(img, None, fx=c0, fy=c0, interpolation=cv2.INTER_AREA) if c0 < 0.999 else img
     sizes = []
-    px = 24.0
+    px = 40.0   # меньше 40 px иконки в игре не бывают, а мелкие шаблоны «находятся» где угодно
     while px <= 260:
         sizes.append(px)
         px *= 1.12
@@ -308,7 +326,7 @@ def calibrate(img, icons, pool, progress=None):
             best = (score, s)
         if progress:
             progress(n + 1, len(sizes))
-    if best[1] is None or best[0] < 0.55:
+    if best[1] is None or best[0] < 0.8:
         return None, best[0]
     # уточнение на полном разрешении вокруг лучшего масштаба
     s0 = best[1]
@@ -325,7 +343,12 @@ def calibrate(img, icons, pool, progress=None):
         sc = float(np.mean([r[5] for r in res[:3]])) if res else 0
         if sc > best_fine[0]:
             best_fine = (sc, s)
-    return best_fine[1], best_fine[0]
+    # проверка: при найденном масштабе на скрине должен уверенно находиться хотя бы один предмет
+    s_fin = best_fine[1]
+    check = find_all(img, [ic.scaled(s_fin) for ic in icons], 0.85, pool=pool)
+    if not check:
+        return None, best_fine[0]
+    return s_fin, best_fine[0]
 
 
 # ================================================================ app
@@ -564,7 +587,7 @@ class App:
         self.busy = True
         key = self.screen_key
         s = self.cfg.get("calibration", {}).get(key)
-        thr = float(self.cfg.get("match_threshold", 0.8))
+        thr = float(self.cfg.get("min_score", 0.85))
 
         def work():
             nonlocal s
@@ -585,7 +608,7 @@ class App:
                     self.q.put(("calibrated", (key, s)))
                 self.q.put(("status", ("Ищу предметы…", MUTED)))
                 tpls = [ic.scaled(float(s)) for ic in self.icons]
-                res = find_all(img, tpls, thr, pool=self.pool)
+                res = find_all(img, tpls, thr, pool=self.pool, item_thr=self.catalog.min_score)
                 self.q.put(("done", (img, res, time.time() - t0, None)))
             except Exception as e:
                 self.q.put(("done", (img, [], 0, f"Ошибка: {e}")))
