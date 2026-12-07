@@ -100,10 +100,11 @@ class Catalog:
 
 class Tpl:
     """Шаблон в масштабе экрана: bgr + маска (или None)."""
-    __slots__ = ("iid", "bgr", "mask", "kind")
+    __slots__ = ("iid", "bgr", "mask", "kind", "mask2")
 
-    def __init__(self, iid, bgr, mask, kind):
+    def __init__(self, iid, bgr, mask, kind, mask2=None):
         self.iid, self.bgr, self.mask, self.kind = iid, bgr, mask, kind
+        self.mask2 = mask2   # маска без правого нижнего угла (там цифры количества)
 
 
 class Icon:
@@ -134,12 +135,40 @@ class Icon:
         if self.mask is not None:
             mask = cv2.resize(self.mask, (nw, nh), interpolation=cv2.INTER_AREA)
             mask = ((mask > 127) * 255).astype(np.uint8)
-            if mask.min() == 255:
-                mask = None
-        return Tpl(self.iid, bgr, mask, "icon")
+        return Tpl(self.iid, bgr, mask, "icon", corner_cut(mask, nh, nw))
 
 
 # ================================================================ matching
+CORNER_PENALTY = 0.06   # совпадение без угла с цифрами засчитывается чуть строже
+
+
+def corner_cut(mask, h, w):
+    """Маска без правого нижнего угла, где игра пишет количество («2», «0/10»)."""
+    m = mask if mask is not None else np.full((h, w), 255, np.uint8)
+    cut = m.copy()
+    cut[int(h * 0.68):, int(w * 0.40):] = 0
+    if cut.mean() < 0.35 * m.mean():
+        return None
+    return cut
+
+
+def resize_tpl(t, k):
+    """-> (bgr, mask, mask2) в масштабе k."""
+    if abs(k - 1) < 1e-6:
+        return t.bgr, t.mask, t.mask2
+    h, w = t.bgr.shape[:2]
+    nw, nh = max(4, round(w * k)), max(4, round(h * k))
+    interp = cv2.INTER_AREA if k < 1 else cv2.INTER_LINEAR
+
+    def rm(m):
+        if m is None:
+            return None
+        r = ((cv2.resize(m, (nw, nh), interpolation=interp) > 127) * 255).astype(np.uint8)
+        return None if r.min() == 255 else r
+
+    return cv2.resize(t.bgr, (nw, nh), interpolation=interp), rm(t.mask), rm(t.mask2)
+
+
 def match(img, tpl_bgr, tpl_mask):
     h, w = tpl_bgr.shape[:2]
     if h > img.shape[0] or w > img.shape[1]:
@@ -212,22 +241,13 @@ def find_all(img, tpls, thr, coarse_drop=0.3, pool=None, jitter=(0.94, 1.0, 1.06
     c = min(1.0, COARSE_PX / max(1, sizes[len(sizes) // 2]))
     small = cv2.resize(img, None, fx=c, fy=c, interpolation=cv2.INTER_AREA) if c < 0.999 else img
 
-    def variants(t):
-        out = []
-        for j in jitter:
-            if abs(j - 1) < 1e-6:
-                out.append((t.bgr, t.mask))
-            else:
-                out.append(shrink(t, j) if j < 1 else _grow(t, j))
-        return out
-
     def one(t):
         out = []
-        sb, sm = shrink(t, c)
-        cand = peaks(match(small, sb, sm), thr - coarse_drop)
+        sb, sm, sm2 = resize_tpl(t, c)
+        cand = peaks(match(small, sb, sm2 if sm2 is not None else sm), thr - coarse_drop)
         if not cand:
             return out
-        vs = variants(t)
+        vs = [resize_tpl(t, j) for j in jitter]
         H, W = t.bgr.shape[:2]
         pad = int(2 / c) + int(max(H, W) * 0.08) + 4
         for cx, cy in cand:
@@ -235,13 +255,17 @@ def find_all(img, tpls, thr, coarse_drop=0.3, pool=None, jitter=(0.94, 1.0, 1.06
             y0 = max(0, int(cy / c) - pad)
             roi = img[y0:y0 + H + 2 * pad, x0:x0 + W + 2 * pad]
             best = None
-            for vb, vm in vs:
-                r = match(roi, vb, vm)
-                if r is None:
-                    continue
-                _, mx, _, ml = cv2.minMaxLoc(r)
-                if best is None or mx > best[0]:
-                    best = (mx, ml, vb.shape[1], vb.shape[0])
+            for vb, vm, vm2 in vs:
+                for m, pen in ((vm, 0.0), (vm2, CORNER_PENALTY)):
+                    if pen and m is None:
+                        continue
+                    r = match(roi, vb, m)
+                    if r is None:
+                        continue
+                    _, mx, _, ml = cv2.minMaxLoc(r)
+                    mx -= pen
+                    if best is None or mx > best[0]:
+                        best = (mx, ml, vb.shape[1], vb.shape[0])
             if best and best[0] >= thr:
                 mx, ml, w, h = best
                 out.append((x0 + ml[0], y0 + ml[1], w, h, t.iid, float(mx)))
@@ -255,16 +279,6 @@ def find_all(img, tpls, thr, coarse_drop=0.3, pool=None, jitter=(0.94, 1.0, 1.06
         for t in tpls:
             found += one(t)
     return nms(found)
-
-
-def _grow(t, j):
-    h, w = t.bgr.shape[:2]
-    nw, nh = round(w * j), round(h * j)
-    bgr = cv2.resize(t.bgr, (nw, nh), interpolation=cv2.INTER_LINEAR)
-    mask = None
-    if t.mask is not None:
-        mask = ((cv2.resize(t.mask, (nw, nh), interpolation=cv2.INTER_LINEAR) > 127) * 255).astype(np.uint8)
-    return bgr, mask
 
 
 def calibrate(img, icons, pool, progress=None):
